@@ -1,485 +1,775 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <title>Red Flags Sobrenaturais</title>
+<title>Red Flags Sobrenaturais</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
 
-  <style>
+<style>
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    body{
-      min-height:100vh;
-      background:
-        radial-gradient(circle at top, #351010 0%, #120909 40%, #050505 100%);
-      color:#f4e8e0;
-      font-family:'Cormorant Garamond', serif;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:20px;
-    }
+body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at top, #3d1111 0%, #160909 40%, #050505 100%);
+  color:#f4e8e0;
+  font-family:'Cormorant Garamond', serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
 
-    .container{
-      width:100%;
-      max-width:700px;
-      background:rgba(0,0,0,0.55);
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:24px;
-      padding:40px;
-      backdrop-filter:blur(8px);
-      box-shadow:0 0 40px rgba(0,0,0,0.6);
-      text-align:center;
-    }
+.container{
+  width:100%;
+  max-width:760px;
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  padding:40px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 45px rgba(0,0,0,0.65);
+  text-align:center;
+}
 
-    h1{
-      font-family:'Cinzel', serif;
-      font-size:42px;
-      margin-bottom:10px;
-      color:#ffdfc7;
-      letter-spacing:2px;
-    }
+h1{
+  font-family:'Cinzel', serif;
+  font-size:42px;
+  color:#ffd9c0;
+  margin-bottom:12px;
+  letter-spacing:2px;
+}
 
-    .subtitle{
-      font-size:22px;
-      opacity:0.8;
-      margin-bottom:35px;
-    }
+.subtitle{
+  font-size:24px;
+  opacity:0.82;
+  margin-bottom:28px;
+}
 
-    .progress-container{
-      width:100%;
-      height:14px;
-      background:#2a1a1a;
-      border-radius:999px;
-      overflow:hidden;
-      margin-bottom:30px;
-    }
+.counter{
+  font-size:20px;
+  opacity:0.75;
+  margin-bottom:15px;
+}
 
-    .progress-bar{
-      height:100%;
-      width:0%;
-      transition:0.4s;
-      background:linear-gradient(to right, #3ea76a, #7b1e3a, #ff1f1f);
-    }
+.progress-container{
+  width:100%;
+  height:14px;
+  background:#241515;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
 
-    .danger-text{
-      margin-top:-18px;
-      margin-bottom:25px;
-      font-size:18px;
-      opacity:0.85;
-    }
+.progress-bar{
+  height:100%;
+  width:0%;
+  transition:0.4s;
+  background:
+  linear-gradient(to right,
+  #3f8d63,
+  #6d2037,
+  #bb1717);
+}
 
-    .question{
-      font-size:34px;
-      line-height:1.3;
-      margin-bottom:35px;
-      min-height:140px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
+.danger-level{
+  margin-bottom:30px;
+  font-size:20px;
+  opacity:0.85;
+}
 
-    .buttons{
-      display:flex;
-      flex-direction:column;
-      gap:16px;
-    }
+.question{
+  font-size:36px;
+  line-height:1.35;
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+}
 
-    button{
-      border:none;
-      padding:18px;
-      border-radius:14px;
-      font-size:22px;
-      cursor:pointer;
-      transition:0.25s;
-      font-family:'Cormorant Garamond', serif;
-      font-weight:600;
-    }
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
 
-    button:hover{
-      transform:scale(1.03);
-    }
+button{
+  border:none;
+  border-radius:14px;
+  padding:18px;
+  cursor:pointer;
+  font-size:24px;
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  transition:0.25s;
+}
 
-    .green{
-      background:#264d35;
-      color:#dfffe8;
-    }
+button:hover{
+  transform:scale(1.03);
+}
 
-    .dark{
-      background:#4a1627;
-      color:#ffe4ea;
-    }
+.green{
+  background:#2a5a3f;
+  color:#eaffef;
+}
 
-    .red{
-      background:#751515;
-      color:#ffe1e1;
-    }
+.dark{
+  background:#541c2e;
+  color:#ffe5ec;
+}
 
-    .feedback{
-      margin-top:28px;
-      font-size:22px;
-      min-height:30px;
-      opacity:0.9;
-      font-style:italic;
-    }
+.red{
+  background:#7c1818;
+  color:#ffe9e9;
+}
 
-    .result{
-      animation:fadeIn 0.8s ease;
-    }
+.feedback{
+  min-height:40px;
+  margin-bottom:22px;
+  font-size:24px;
+  font-style:italic;
+  opacity:0.92;
+  color:#ffd8bf;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
 
-    .result h2{
-      font-family:'Cinzel', serif;
-      font-size:36px;
-      margin-bottom:20px;
-      color:#ffd2b8;
-    }
+.result{
+  animation:fadeIn 0.8s ease;
+}
 
-    .result p{
-      font-size:28px;
-      line-height:1.4;
-    }
+.result h2{
+  font-family:'Cinzel', serif;
+  font-size:40px;
+  margin-bottom:24px;
+  color:#ffd8bc;
+}
 
-    .score{
-      margin-top:25px;
-      font-size:24px;
-      opacity:0.8;
-    }
+.result p{
+  font-size:30px;
+  line-height:1.45;
+  margin-bottom:25px;
+}
 
-    .restart{
-      margin-top:30px;
-      background:#d2a46f;
-      color:#1b0d0d;
-      font-weight:bold;
-    }
+.final-level{
+  font-size:26px;
+  margin-bottom:25px;
+  opacity:0.9;
+}
 
-    @keyframes fadeIn{
-      from{
-        opacity:0;
-        transform:translateY(10px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
+.final-level span{
+  color:#ffcf9f;
+  font-weight:bold;
+}
 
-    @media(max-width:700px){
+.score{
+  font-size:24px;
+  opacity:0.82;
+  margin-bottom:30px;
+}
 
-      h1{
-        font-size:32px;
-      }
+.restart{
+  background:#d5a26e;
+  color:#1b0d0d;
+  font-weight:bold;
+}
 
-      .question{
-        font-size:28px;
-      }
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
 
-      button{
-        font-size:20px;
-      }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
 
-    }
+@media(max-width:700px){
 
-  </style>
+  h1{
+    font-size:32px;
+  }
+
+  .question{
+    font-size:28px;
+    min-height:150px;
+  }
+
+  button{
+    font-size:20px;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-
-    <h1>RED FLAGS SOBRENATURAIS</h1>
-
-    <div class="subtitle">
-      Você sobreviveria a um romance paranormal?
-    </div>
-
-    <div class="progress-container">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-
-    <div class="danger-text" id="dangerLevel">
-      Nível de perigo romântico: Seguro
-    </div>
-
-    <div class="question" id="question"></div>
-
-    <div class="buttons">
-
-      <button class="green" onclick="answer('green')">
-        💚 Finjo que não vi
-      </button>
-
-      <button class="dark" onclick="answer('dark')">
-        🖤 Passava pano
-      </button>
-
-      <button class="red" onclick="answer('red')">
-        🚩 Corro
-      </button>
-
-    </div>
-
-    <div class="feedback" id="feedback"></div>
-
-  </div>
-
-  <script>
-
-    const questions = [
-
-      {
-        text: "Ele observa você dormir há 6 meses.",
-        green: 2,
-        dark: 5,
-        red: 1
-      },
-
-      {
-        text: "Ela transformou a ex dele em corvo.",
-        green: 2,
-        dark: 6,
-        red: 1
-      },
-
-      {
-        text: "Desaparece toda lua cheia e volta coberto de sangue.",
-        green: 2,
-        dark: 5,
-        red: 1
-      },
+<div class="container">
+
+<h1>RED FLAGS SOBRENATURAIS</h1>
+
+<div class="subtitle">
+Você sobreviveria a um romance paranormal?
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="danger-level" id="dangerLevel">
+Nível de perigo romântico: Seguro
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="buttons">
+
+<button class="green" onclick="answer('green')">
+💚 Finjo que não vi
+</button>
+
+<button class="dark" onclick="answer('dark')">
+🖤 Passava pano
+</button>
+
+<button class="red" onclick="answer('red')">
+🚩 Corro
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const guaranteedQuestions = [
+
+{
+text:"Disse que destruiria o mundo por você.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Já amaldiçoou uma cidade inteira por amor.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Falou 'você pertence a mim' no primeiro encontro.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Ele apareceu no seu quarto sem usar porta.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Fez um pacto demoníaco só para encontrar você.",
+green:6,
+dark:12,
+red:1
+}
+
+];
+
+const randomQuestions = [
+
+{
+text:"Ele observa você dormir há 6 meses.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Ele aparece do nada em lugares que você está.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Ele matou um homem em um duelo por ciúmes.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Desaparece toda lua cheia e volta coberto de sangue.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Disse que sua alma seria perfeita para um ritual.",
+green:5,
+dark:11,
+red:1
+},
+
+{
+text:"Invadiu seus sonhos antes mesmo de conhecer você.",
+green:4,
+dark:9,
+red:1
+},
+
+{
+text:"Tem 400 anos e ainda age como adolescente possessivo.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Carrega uma espada que sussurra nomes de mortos.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Prometeu destruir qualquer um que machuque você.",
+green:5,
+dark:11,
+red:1
+},
+
+{
+text:"Ele é procurado em sete reinos.",
+green:4,
+dark:9,
+red:1
+},
+
+{
+text:"Mentiu o próprio nome porque nomes têm poder.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Tem olhos vermelhos quando fica com ciúmes.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"A casa dele claramente é assombrada.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Ele conversa com fantasmas durante o jantar.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Já morreu uma vez.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Diz que o destino de vocês foi escrito em sangue.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Tem uma coleção suspeitamente grande de adagas.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Chamou você de 'minha pequena mortal'.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Nunca aparece durante o dia.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Sabe exatamente quando você vai morrer.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Ele sorriu enquanto o castelo pegava fogo.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Tem uma voz na cabeça mandando matar pessoas.",
+green:5,
+dark:11,
+red:2
+},
+
+{
+text:"Beijou você depois de sair de uma batalha.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"O toque dele é literalmente congelante.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Todos na vila têm medo dele.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Ele claramente seria banido do TikTok por comportamento tóxico.",
+green:6,
+dark:12,
+red:1
+}
+
+];
+
+const feedbacks = {
+
+green:[
+"Talvez isso tenha uma explicação.",
+"Você decidiu ignorar esse pequeno detalhe.",
+"Isso definitivamente não parece seguro."
+],
+
+dark:[
+"Você viu uma red flag e chamou de personalidade.",
+"O grupo de amigas está preocupado.",
+"Você sobreviveria exatamente 2 capítulos."
+],
+
+red:[
+"Finalmente uma decisão sensata.",
+"Seu instinto de sobrevivência ainda existe.",
+"Parabéns por fugir do homem amaldiçoado."
+]
+
+};
+
+const resultMessages = {
+
+safe:[
+
+"Você ainda possui instinto de sobrevivência. Milagre.",
+"Você percebe red flags antes de casar com um vampiro.",
+"Você provavelmente sobreviveria em um romance sobrenatural.",
+"Seu senso de autopreservação ainda funciona.",
+"Você fugiria antes do pacto demoníaco."
+
+],
+
+suspicious:[
+
+"Você ignora sinais suspeitos se a pessoa for bonita.",
+"Você claramente diria 'eu consigo consertá-lo'.",
+"Você já começou a passar pano emocionalmente.",
+"Seu problema começa quando alguém tem olhos vermelhos.",
+"Você definitivamente aceitaria um convite para um castelo amaldiçoado."
+
+],
+
+problematic:[
+
+"Você pisaria feliz em um dark romance problemático.",
+"Você olhou a red flag e chamou de charme.",
+"Você seria o interesse romântico de um vilão sobrenatural.",
+"Você já estaria emocionalmente presa a um vampiro tóxico.",
+"Você ignoraria tranquilamente ameaças envolvendo sangue e maldições."
+
+],
+
+obsessed:[
+
+"Você seria noiva de um rei amaldiçoado sem hesitar.",
+"Você pisaria em um pacto demoníaco sorrindo.",
+"Você já estaria morando no castelo assombrado.",
+"Você escutaria 'vou destruir o mundo por você' e acharia romântico.",
+"Seu destino claramente envolve um homem paranormal emocionalmente instável."
 
-      {
-        text: "Disse que destruiria o mundo por você.",
-        green: 5,
-        dark: 12,
-        red: 1
-      },
+],
 
-      {
-        text: "Invadiu seus sonhos antes mesmo de conhecer você.",
-        green: 2,
-        dark: 5,
-        red: 1
-      },
+irrecoverable:[
 
-      {
-        text: "Falou 'você pertence a mim' no primeiro encontro.",
-        green: 4,
-        dark: 9,
-        red: 1
-      },
+"Você não quer paz. Quer um homem sobrenatural problemático.",
+"Você sobreviveria apenas até o capítulo 3.",
+"Seu tipo ideal provavelmente mata pessoas.",
+"Você pisaria em TODAS as red flags possíveis.",
+"Parabéns. Você virou protagonista de um dark romance caótico."
 
-      {
-        text: "Tem 400 anos e ainda age como adolescente possessivo.",
-        green: 3,
-        dark: 7,
-        red: 1
-      },
+]
 
-      {
-        text: "Já amaldiçoou uma cidade inteira por amor.",
-        green: 4,
-        dark: 10,
-        red: 1
-      },
+};
 
-      {
-        text: "Ele apareceu no seu quarto sem usar porta.",
-        green: 4,
-        dark: 9,
-        red: 1
-      },
+const RANDOM_QUESTION_COUNT = 10;
 
-      {
-        text: "Fez um pacto demoníaco só para encontrar você.",
-        green: 5,
-        dark: 12,
-        red: 1
-      }
+let questions = [];
+let currentQuestion = 0;
+let score = 0;
 
-    ];
+const questionEl = document.getElementById("question");
+const feedbackEl = document.getElementById("feedback");
+const progressBar = document.getElementById("progressBar");
+const dangerLevel = document.getElementById("dangerLevel");
+const counter = document.getElementById("counter");
 
-    const feedbacks = {
+function shuffleArray(array){
 
-      green: [
-        "Talvez isso tenha uma explicação.",
-        "Você decidiu ignorar esse pequeno detalhe.",
-        "Isso definitivamente não parece seguro."
-      ],
+return [...array].sort(() => Math.random() - 0.5);
 
-      dark: [
-        "Você viu uma red flag e chamou de personalidade.",
-        "O grupo de amigas está preocupado.",
-        "Você sobreviveria exatamente 2 capítulos."
-      ],
+}
 
-      red: [
-        "Finalmente uma decisão sensata.",
-        "Seu instinto de sobrevivência ainda existe.",
-        "Parabéns por fugir do homem amaldiçoado."
-      ]
+function buildGameQuestions(){
 
-    };
+const shuffledRandoms =
+shuffleArray(randomQuestions)
+.slice(0, RANDOM_QUESTION_COUNT);
 
-    let currentQuestion = 0;
-    let score = 0;
+questions = [
+...guaranteedQuestions,
+...shuffledRandoms
+];
 
-    const questionEl = document.getElementById("question");
-    const feedbackEl = document.getElementById("feedback");
-    const progressBar = document.getElementById("progressBar");
-    const dangerLevel = document.getElementById("dangerLevel");
+questions = shuffleArray(questions);
 
-    function loadQuestion(){
+}
 
-      questionEl.innerText =
-        questions[currentQuestion].text;
+function loadQuestion(){
 
-      updateProgress();
+const q = questions[currentQuestion];
 
-    }
+questionEl.innerText = q.text;
 
-    function randomFeedback(type){
+counter.innerText =
+`Pergunta ${currentQuestion + 1} de ${questions.length}`;
 
-      const arr = feedbacks[type];
+updateProgress();
 
-      return arr[Math.floor(Math.random() * arr.length)];
+}
 
-    }
+function randomFeedback(type){
 
-    function answer(type){
+const arr = feedbacks[type];
 
-      score += questions[currentQuestion][type];
+return arr[Math.floor(Math.random() * arr.length)];
 
-      feedbackEl.innerText = randomFeedback(type);
+}
 
-      currentQuestion++;
+function getRandomResult(arr){
 
-      setTimeout(() => {
+return arr[Math.floor(Math.random() * arr.length)];
 
-        if(currentQuestion < questions.length){
+}
 
-          loadQuestion();
+function answer(type){
 
-        } else {
+const q = questions[currentQuestion];
 
-          showResult();
+score += q[type];
 
-        }
+feedbackEl.innerText = randomFeedback(type);
 
-      }, 900);
+currentQuestion++;
 
-    }
+setTimeout(() => {
 
-    function updateProgress(){
+feedbackEl.innerText = "";
 
-      const progress =
-        (currentQuestion / questions.length) * 100;
+if(currentQuestion < questions.length){
 
-      progressBar.style.width = progress + "%";
+loadQuestion();
 
-      if(score <= 10){
+}else{
 
-        dangerLevel.innerText =
-          "Nível de perigo romântico: Seguro";
+showResult();
 
-      }
-      else if(score <= 25){
+}
 
-        dangerLevel.innerText =
-          "Nível de perigo romântico: Suspeito";
+}, 2000);
 
-      }
-      else if(score <= 45){
+}
 
-        dangerLevel.innerText =
-          "Nível de perigo romântico: Problemático";
+function updateProgress(){
 
-      }
-      else if(score <= 70){
+const progress =
+(currentQuestion / questions.length) * 100;
 
-        dangerLevel.innerText =
-          "Nível de perigo romântico: Obcecado";
+progressBar.style.width = progress + "%";
 
-      }
-      else{
+if(score <= 20){
 
-        dangerLevel.innerText =
-          "Nível de perigo romântico: Irrecuperável";
+dangerLevel.innerText =
+"Nível de perigo romântico: Seguro";
 
-      }
+}
+else if(score <= 45){
 
-    }
+dangerLevel.innerText =
+"Nível de perigo romântico: Suspeito";
 
-    function showResult(){
+}
+else if(score <= 75){
 
-      let result = "";
+dangerLevel.innerText =
+"Nível de perigo romântico: Problemático";
 
-      if(score <= 20){
+}
+else if(score <= 110){
 
-        result =
-          "Você ainda tem algum instinto de sobrevivência.";
+dangerLevel.innerText =
+"Nível de perigo romântico: Obcecado";
 
-      }
-      else if(score <= 45){
+}
+else{
 
-        result =
-          "Você claramente ignora sinais suspeitos se a pessoa for bonita.";
+dangerLevel.innerText =
+"Nível de perigo romântico: Irrecuperável";
 
-      }
-      else if(score <= 70){
+}
 
-        result =
-          "Você pisaria feliz em um dark romance problemático.";
+}
 
-      }
-      else if(score <= 100){
+function showResult(){
 
-        result =
-          "Você seria noiva de um rei amaldiçoado sem hesitar.";
+let result = "";
+let level = "";
 
-      }
-      else{
+if(score <= 25){
 
-        result =
-          "Você não quer paz. Quer um homem sobrenatural emocionalmente instável.";
+  level = "Seguro";
 
-      }
+  result =
+  getRandomResult(resultMessages.safe);
 
-      document.querySelector(".container").innerHTML = `
+}
+else if(score <= 55){
 
-        <div class="result">
+  level = "Suspeito";
 
-          <h2>RESULTADO FINAL</h2>
+  result =
+  getRandomResult(resultMessages.suspicious);
 
-          <p>${result}</p>
+}
+else if(score <= 85){
 
-          <div class="score">
-            Pontuação final: ${score}
-          </div>
+  level = "Problemático";
 
-          <button class="restart" onclick="location.reload()">
-            Jogar novamente
-          </button>
+  result =
+  getRandomResult(resultMessages.problematic);
 
-        </div>
+}
+else if(score <= 110){
 
-      `;
+  level = "Obcecado";
 
-    }
+  result =
+  getRandomResult(resultMessages.obsessed);
 
-    loadQuestion();
+}
+else{
 
-  </script>
+  level = "Irrecuperável";
+
+  result =
+  getRandomResult(resultMessages.irrecoverable);
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="result">
+
+<h2>RESULTADO FINAL</h2>
+
+<div class="final-level">
+Nível de perigo romântico:
+<span>${level}</span>
+</div>
+
+<p>${result}</p>
+
+<div class="score">
+Pontuação final: ${score}
+</div>
+
+<button class="restart" onclick="location.reload()">
+Jogar novamente
+</button>
+
+</div>
+
+`;
+
+}
+
+buildGameQuestions();
+loadQuestion();
+
+</script>
 
 </body>
 </html>
