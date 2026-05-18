@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Red Flags Sobrenaturais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at top, #3d1111 0%, #160909 40%, #050505 100%);
+  color:#f4e8e0;
+  font-family:'Cormorant Garamond', serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:760px;
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  padding:40px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 45px rgba(0,0,0,0.65);
+  text-align:center;
+}
+
+h1{
+  font-family:'Cinzel', serif;
+  font-size:42px;
+  color:#ffd9c0;
+  margin-bottom:12px;
+  letter-spacing:2px;
+}
+
+.subtitle{
+  font-size:24px;
+  opacity:0.82;
+  margin-bottom:28px;
+}
+
+.counter{
+  font-size:20px;
+  opacity:0.75;
+  margin-bottom:15px;
+}
+
+.progress-container{
+  width:100%;
+  height:14px;
+  background:#241515;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  transition:0.4s;
+  background:
+  linear-gradient(to right,
+  #3f8d63,
+  #6d2037,
+  #bb1717);
+}
+
+.danger-level{
+  margin-bottom:30px;
+  font-size:20px;
+  opacity:0.85;
+}
+
+.question{
+  font-size:36px;
+  line-height:1.35;
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+}
+
+.feedback{
+  min-height:40px;
+  margin-bottom:22px;
+  font-size:24px;
+  font-style:italic;
+  opacity:0.92;
+  color:#ffd8bf;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+button{
+  border:none;
+  border-radius:14px;
+  padding:18px;
+  cursor:pointer;
+  font-size:24px;
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+.green{
+  background:#2a5a3f;
+  color:#eaffef;
+}
+
+.dark{
+  background:#541c2e;
+  color:#ffe5ec;
+}
+
+.red{
+  background:#7c1818;
+  color:#ffe9e9;
+}
+
+.result{
+  animation:fadeIn 0.8s ease;
+}
+
+.result h2{
+  font-family:'Cinzel', serif;
+  font-size:40px;
+  margin-bottom:24px;
+  color:#ffd8bc;
+}
+
+.result p{
+  font-size:30px;
+  line-height:1.45;
+  margin-bottom:25px;
+}
+
+.final-level{
+  font-size:26px;
+  margin-bottom:25px;
+  opacity:0.9;
+}
+
+.final-level span{
+  color:#ffcf9f;
+  font-weight:bold;
+}
+
+.score{
+  font-size:24px;
+  opacity:0.82;
+  margin-bottom:30px;
+}
+
+.restart{
+  background:#d5a26e;
+  color:#1b0d0d;
+  font-weight:bold;
+}
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@media(max-width:700px){
+
+  h1{
+    font-size:32px;
+  }
+
+  .question{
+    font-size:28px;
+    min-height:150px;
+  }
+
+  button{
+    font-size:20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>RED FLAGS SOBRENATURAIS</h1>
+
+<div class="subtitle">
+Você sobreviveria a um romance paranormal?
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="danger-level" id="dangerLevel">
+Nível de perigo romântico: Seguro
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="buttons">
+
+<button class="green" onclick="answer('green')">
+💚 Finjo que não vi
+</button>
+
+<button class="dark" onclick="answer('dark')">
+🖤 Passava pano
+</button>
+
+<button class="red" onclick="answer('red')">
+🚩 Corro
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const guaranteedQuestions = [
+
+{
+text:"Disse que destruiria o mundo por você.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Já amaldiçoou uma cidade inteira por amor.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Falou 'você pertence a mim' no primeiro encontro.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Ele apareceu no seu quarto sem usar porta.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Fez um pacto demoníaco só para encontrar você.",
+green:6,
+dark:12,
+red:1
+}
+
+];
+
+const randomQuestions = [
+
+{
+text:"Ele observa você dormir há 6 meses.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Ele aparece do nada em lugares que você está.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Ele matou um homem em um duelo por ciúmes.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Desaparece toda lua cheia e volta coberto de sangue.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Disse que sua alma seria perfeita para um ritual.",
+green:5,
+dark:11,
+red:1
+},
+
+{
+text:"Invadiu seus sonhos antes mesmo de conhecer você.",
+green:4,
+dark:9,
+red:1
+},
+
+{
+text:"Tem 400 anos e ainda age como adolescente possessivo.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Carrega uma espada que sussurra nomes de mortos.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Prometeu destruir qualquer um que machuque você.",
+green:5,
+dark:11,
+red:1
+},
+
+{
+text:"Ele é procurado em sete reinos.",
+green:4,
+dark:9,
+red:1
+},
+
+{
+text:"Mentiu o próprio nome porque nomes têm poder.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Tem olhos vermelhos quando fica com ciúmes.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"A casa dele claramente é assombrada.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Ele conversa com fantasmas durante o jantar.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Já morreu uma vez.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Diz que o destino de vocês foi escrito em sangue.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Tem uma coleção suspeitamente grande de adagas.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Chamou você de 'minha pequena mortal'.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Nunca aparece durante o dia.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Sabe exatamente quando você vai morrer.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Ele sorriu enquanto o castelo pegava fogo.",
+green:6,
+dark:12,
+red:1
+},
+
+{
+text:"Tem uma voz na cabeça mandando matar pessoas.",
+green:5,
+dark:11,
+red:2
+},
+
+{
+text:"Beijou você depois de sair de uma batalha.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"O toque dele é literalmente congelante.",
+green:4,
+dark:8,
+red:1
+},
+
+{
+text:"Todos na vila têm medo dele.",
+green:5,
+dark:10,
+red:1
+},
+
+{
+text:"Ele claramente seria banido do TikTok por comportamento tóxico.",
+green:6,
+dark:12,
+red:1
+}
+
+];
+
+const feedbacks = {
+
+green:{
+
+light:[
+"Talvez isso tenha uma explicação.",
+"Você decidiu ignorar esse pequeno detalhe.",
+"Isso definitivamente não parece seguro.",
+"Você escolheu a negação.",
+"Talvez ele só seja incompreendido.",
+"Você relevou isso rápido demais.",
+"Você claramente gosta de emoção.",
+"Seu instinto de sobrevivência hesitou.",
+"Você ouviu a red flag… e continuou.",
+"Isso foi surpreendentemente tolerável pra você.",
+"Você fingiu normalidade com muita confiança.",
+"Você já começou a racionalizar.",
+"Você decidiu não investigar muito.",
+"Você pensou: 'não deve ser tão ruim'.",
+"Seu bom senso tirou uma pequena folga."
+],
+
+medium:[
+"Você está começando a racionalizar coisas estranhas.",
+"Você claramente lê dark romance demais.",
+"Seu instinto de sobrevivência está enfraquecendo.",
+"Você ignorou isso com impressionante tranquilidade.",
+"Seu bom senso ficou opcional.",
+"Você claramente acha isso menos problemático do que deveria.",
+"Você normalizou uma situação perigosíssima.",
+"Você olhou pro caos e disse 'ok'.",
+"Você claramente romantizou isso na cabeça.",
+"Você já aceitou coisas MUITO suspeitas.",
+"Você pisaria tranquilamente num castelo amaldiçoado.",
+"Você está perigosamente confortável.",
+"Isso deveria preocupar mais você.",
+"Você já entrou no arco do 'eu consigo consertá-lo'.",
+"Você ignorou um sinal gigantesco."
+],
+
+heavy:[
+"Você já normalizou comportamentos absurdos.",
+"Você ignoraria tranquilamente uma maldição ancestral.",
+"Você claramente acha possessividade romântica.",
+"Você ouviu isso e pensou: aceitável.",
+"Seu cérebro já entrou em modo dark romance.",
+"Você pisaria feliz em um relacionamento amaldiçoado.",
+"Você claramente perdeu o medo do perigo.",
+"Você já aceitou o caos sobrenatural.",
+"Você tratou isso como se fosse fofo.",
+"Você claramente sobreviveria pouco em um terror.",
+"Você ouviu ameaça e achou intensidade.",
+"Seu padrão moral evaporou romanticamente.",
+"Você pisaria em TODAS as red flags.",
+"Você está a um passo de aceitar um pacto demoníaco.",
+"Seu nível de tolerância ao absurdo é impressionante."
+]
+
+},
+
+dark:{
+
+light:[
+"Você viu uma red flag e chamou de personalidade.",
+"O grupo de amigas está preocupado.",
+"Você romantizou isso imediatamente.",
+"Ok… isso foi suspeitamente rápido.",
+"Você claramente acha problemas atraentes.",
+"Você relevou isso com entusiasmo demais.",
+"Você claramente tem um tipo.",
+"Você ignorou isso porque ele é misterioso.",
+"Você ouviu perigo e achou charme.",
+"Você claramente diria 'mas ele me ama'.",
+"Você passou pano sem nem hesitar.",
+"Você já entrou emocionalmente no problema.",
+"Você aceitou isso rápido demais.",
+"Você claramente gosta de homens duvidosos.",
+"Seu gosto literário está aparecendo."
+],
+
+medium:[
+"Você pisaria feliz em um castelo amaldiçoado.",
+"Seu gosto literário preocupa a sociedade.",
+"Você ouviu ameaça e pensou: apaixonante.",
+"Você transformou perigo em flerte.",
+"Você aceitaria isso se ele fosse bonito.",
+"Você já está emocionalmente comprometida com o caos.",
+"Você claramente acha possessividade intensa.",
+"Você pisaria feliz num enemies to lovers tóxico.",
+"Você ouviu crime e respondeu com romance.",
+"Você claramente acha isso hot.",
+"Você seria enganada por um vampiro bonito.",
+"Você acabou de ignorar um ALERTA sobrenatural.",
+"Você escutou isso e continuou interessada.",
+"Você pisaria num ritual proibido por curiosidade.",
+"Você claramente está se apaixonando pelo vilão."
+],
+
+heavy:[
+"Você escutou isso e pensou: marido.",
+"Você aceitaria um pacto demoníaco sem ler o contrato.",
+"Seu tipo ideal claramente precisa de exorcismo.",
+"Você pisaria feliz em TODAS as red flags.",
+"Você claramente sobreviveria apenas até o capítulo 3.",
+"Você já aceitou emocionalmente o homem amaldiçoado.",
+"Você pisaria feliz num relacionamento fatal.",
+"Você ouviu obsessão e achou romântico.",
+"Você já seria rainha do submundo nessa altura.",
+"Você ignoraria tranquilamente múltiplos homicídios.",
+"Você pisaria sorrindo numa profecia sombria.",
+"Você claramente seria sequestrada pelo vilão.",
+"Você aceitaria ser prometida a um rei sombrio.",
+"Você pisaria feliz num dark romance problemático.",
+"Seu senso crítico foi derrotado pela tensão romântica."
+]
+
+},
+
+red:{
+
+light:[
+"Finalmente uma decisão sensata.",
+"Seu instinto de sobrevivência ainda existe.",
+"Parabéns por fugir do homem amaldiçoado.",
+"Você escolheu viver.",
+"Milagre: lucidez emocional.",
+"Você ainda possui bom senso.",
+"Seu cérebro venceu o romance sombrio.",
+"Você percebeu o perigo cedo.",
+"Você decidiu não morrer hoje.",
+"Isso foi surpreendentemente responsável.",
+"Você finalmente ouviu a própria consciência.",
+"Seu senso de autopreservação reapareceu.",
+"Você se recusou a ignorar isso.",
+"Você claramente viu o problema.",
+"Boa decisão. Honestamente."
+],
+
+medium:[
+"Você percebeu a toxicidade antes da maldição.",
+"Seu cérebro venceu o dark romance.",
+"Você se recusou a virar protagonista.",
+"Você evitou anos de sofrimento paranormal.",
+"Seu bom senso reapareceu.",
+"Você finalmente reconheceu a red flag.",
+"Você escolheu paz ao invés de trauma.",
+"Você claramente já sofreu antes.",
+"Você evitou um relacionamento MUITO problemático.",
+"Você viu o caos vindo.",
+"Você decidiu não entrar no castelo sombrio.",
+"Você recusou elegantemente o desastre.",
+"Você interrompeu o romance antes da tragédia.",
+"Você fugiu antes da possessão demoníaca.",
+"Você percebeu que isso terminaria mal."
+],
+
+heavy:[
+"Até você achou isso problemático.",
+"Nem o homem misterioso te convenceu dessa vez.",
+"Seu limite finalmente apareceu.",
+"Isso claramente ultrapassou até os SEUS padrões.",
+"Você finalmente correu do caos sobrenatural.",
+"Nem o dark romance conseguiu justificar isso.",
+"Você olhou pro abismo e disse não.",
+"Você recusou o pacto demoníaco.",
+"Seu trauma literário finalmente ensinou algo.",
+"Você percebeu que isso acabaria em maldição.",
+"Até você teve medo dessa red flag.",
+"Você decidiu não morrer romanticamente.",
+"Isso foi demais até pra sua tolerância.",
+"Você finalmente abandonou o homem paranormal.",
+"Você viu a tragédia chegando e desviou."
+]
+
+}
+
+};
+
+const resultMessages = {
+
+safe:[
+
+"Você ainda possui instinto de sobrevivência. Milagre.",
+"Você percebe red flags antes de casar com um vampiro.",
+"Você provavelmente sobreviveria em um romance sobrenatural.",
+"Seu senso de autopreservação ainda funciona.",
+"Você fugiria antes do pacto demoníaco."
+
+],
+
+suspicious:[
+
+"Você ignora sinais suspeitos se a pessoa for bonita.",
+"Você claramente diria 'eu consigo consertá-lo'.",
+"Você já começou a passar pano emocionalmente.",
+"Seu problema começa quando alguém tem olhos vermelhos.",
+"Você definitivamente aceitaria um convite para um castelo amaldiçoado."
+
+],
+
+problematic:[
+
+"Você pisaria feliz em um dark romance problemático.",
+"Você olhou a red flag e chamou de charme.",
+"Você seria o interesse romântico de um vilão sobrenatural.",
+"Você já estaria emocionalmente presa a um vampiro tóxico.",
+"Você ignoraria tranquilamente ameaças envolvendo sangue e maldições."
+
+],
+
+obsessed:[
+
+"Você seria noiva de um rei amaldiçoado sem hesitar.",
+"Você pisaria em um pacto demoníaco sorrindo.",
+"Você já estaria morando no castelo assombrado.",
+"Você escutaria 'vou destruir o mundo por você' e acharia romântico.",
+"Seu destino claramente envolve um homem paranormal emocionalmente instável."
+
+],
+
+irrecoverable:[
+
+"Você não quer paz. Quer um homem sobrenatural problemático.",
+"Seu tipo ideal provavelmente mata pessoas.",
+"Você pisaria em TODAS as red flags possíveis.",
+"Parabéns. Você virou protagonista de um dark romance caótico.",
+"Seu romance ideal definitivamente exigiria aviso de conteúdo."
+
+]
+
+};
+
+const RANDOM_QUESTION_COUNT = 10;
+
+let questions = [];
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const feedbackEl = document.getElementById("feedback");
+const progressBar = document.getElementById("progressBar");
+const dangerLevel = document.getElementById("dangerLevel");
+const counter = document.getElementById("counter");
+
+function shuffleArray(array){
+
+return [...array].sort(() => Math.random() - 0.5);
+
+}
+
+function buildGameQuestions(){
+
+const shuffledRandoms =
+shuffleArray(randomQuestions)
+.slice(0, RANDOM_QUESTION_COUNT);
+
+questions = [
+...guaranteedQuestions,
+...shuffledRandoms
+];
+
+questions = shuffleArray(questions);
+
+}
+
+function loadQuestion(){
+
+const q = questions[currentQuestion];
+
+questionEl.innerText = q.text;
+
+counter.innerText =
+`Pergunta ${currentQuestion + 1} de ${questions.length}`;
+
+updateProgress();
+
+}
+
+function randomFeedback(type, points){
+
+let intensity = "light";
+
+if(points >= 10){
+
+  intensity = "heavy";
+
+}
+else if(points >= 6){
+
+  intensity = "medium";
+
+}
+
+const arr = feedbacks[type][intensity];
+
+return arr[Math.floor(Math.random() * arr.length)];
+
+}
+
+function getRandomResult(arr){
+
+return arr[Math.floor(Math.random() * arr.length)];
+
+}
+
+function answer(type){
+
+const q = questions[currentQuestion];
+
+score += q[type];
+
+feedbackEl.innerText =
+randomFeedback(type, q[type]);
+
+currentQuestion++;
+
+setTimeout(() => {
+
+feedbackEl.innerText = "";
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}, 2000);
+
+}
+
+function updateProgress(){
+
+const progress =
+(currentQuestion / questions.length) * 100;
+
+progressBar.style.width = progress + "%";
+
+if(score <= 20){
+
+dangerLevel.innerText =
+"Nível de perigo romântico: Seguro";
+
+}
+else if(score <= 45){
+
+dangerLevel.innerText =
+"Nível de perigo romântico: Suspeito";
+
+}
+else if(score <= 75){
+
+dangerLevel.innerText =
+"Nível de perigo romântico: Problemático";
+
+}
+else if(score <= 110){
+
+dangerLevel.innerText =
+"Nível de perigo romântico: Obcecado";
+
+}
+else{
+
+dangerLevel.innerText =
+"Nível de perigo romântico: Irrecuperável";
+
+}
+
+}
+
+function showResult(){
+
+let result = "";
+let level = "";
+
+if(score <= 25){
+
+  level = "Seguro";
+  result = getRandomResult(resultMessages.safe);
+
+}
+else if(score <= 55){
+
+  level = "Suspeito";
+  result = getRandomResult(resultMessages.suspicious);
+
+}
+else if(score <= 85){
+
+  level = "Problemático";
+  result = getRandomResult(resultMessages.problematic);
+
+}
+else if(score <= 110){
+
+  level = "Obcecado";
+  result = getRandomResult(resultMessages.obsessed);
+
+}
+else{
+
+  level = "Irrecuperável";
+  result = getRandomResult(resultMessages.irrecoverable);
+
+}
+
+document.querySelector(".container").innerHTML = `
+
+<div class="result">
+
+<h2>RESULTADO FINAL</h2>
+
+<div class="final-level">
+Nível de perigo romântico:
+<span>${level}</span>
+</div>
+
+<p>${result}</p>
+
+<div class="score">
+Pontuação final: ${score}
+</div>
+
+<button class="restart" onclick="location.reload()">
+Jogar novamente
+</button>
+
+</div>
+
+`;
+
+}
+
+buildGameQuestions();
+loadQuestion();
+
+</script>
+
+</body>
+</html>
